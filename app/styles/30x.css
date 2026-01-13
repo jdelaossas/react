@@ -1,0 +1,308 @@
+/* 30X Custom Theme */
+/* Accent color: #E9FF7B (lime/yellow-green) */
+
+:root {
+  /* 30X Brand Colors */
+  --30x-accent: #E9FF7B;
+  --30x-accent-hover: #F2FF9E;
+  --30x-accent-subtle: rgba(233, 255, 123, 0.1);
+  --30x-accent-muted: rgba(233, 255, 123, 0.2);
+
+  /* Background Colors */
+  --30x-background: #0a0a0a;
+  --30x-background-secondary: #141414;
+  --30x-background-tertiary: #1a1a1a;
+  --30x-background-elevated: #1f1f1f;
+
+  /* Border Colors */
+  --30x-border: #262626;
+  --30x-border-hover: #404040;
+  --30x-border-subtle: #1f1f1f;
+
+  /* Text Colors */
+  --30x-text-primary: #fafafa;
+  --30x-text-secondary: #a1a1a1;
+  --30x-text-muted: #666666;
+  --30x-text-placeholder: #525252;
+
+  /* Code Editor Colors (ChatGPT/Cursor inspired) */
+  --code-bg: #0d0d0d;
+  --code-line-number: #4a4a4a;
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-function: #d2a8ff;
+  --code-comment: #8b949e;
+  --code-variable: #ffa657;
+  --code-number: #79c0ff;
+  --code-jsx-tag: #7ee787;
+  --code-operator: #ff7b72;
+  --code-property: #79c0ff;
+}
+
+/* Base background */
+.bg-30x-background {
+  background-color: var(--30x-background);
+}
+
+.bg-30x-secondary {
+  background-color: var(--30x-background-secondary);
+}
+
+.bg-30x-tertiary {
+  background-color: var(--30x-background-tertiary);
+}
+
+.bg-30x-elevated {
+  background-color: var(--30x-background-elevated);
+}
+
+/* Accent utilities */
+.bg-30x-accent {
+  background-color: var(--30x-accent);
+}
+
+.text-30x-accent {
+  color: var(--30x-accent);
+}
+
+.border-30x-accent {
+  border-color: var(--30x-accent);
+}
+
+.ring-30x-accent {
+  --tw-ring-color: var(--30x-accent);
+}
+
+/* Text utilities */
+.text-30x-primary {
+  color: var(--30x-text-primary);
+}
+
+.text-30x-secondary {
+  color: var(--30x-text-secondary);
+}
+
+.text-30x-muted {
+  color: var(--30x-text-muted);
+}
+
+/* Border utilities */
+.border-30x {
+  border-color: var(--30x-border);
+}
+
+.border-30x-hover {
+  border-color: var(--30x-border-hover);
+}
+
+/* Accent glow focus effect */
+.focus-30x-glow:focus,
+.focus-30x-glow:focus-within {
+  box-shadow: 0 0 0 2px rgba(233, 255, 123, 0.25);
+  border-color: var(--30x-accent);
+}
+
+/* Accent button */
+.btn-30x-accent {
+  background-color: var(--30x-accent);
+  color: #0a0a0a;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.btn-30x-accent:hover {
+  background-color: var(--30x-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Code block styling */
+.code-block {
+  background-color: var(--code-bg);
+  font-family: var(--font-jetbrains), ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.code-line-number {
+  color: var(--code-line-number);
+  user-select: none;
+}
+
+/* Syntax highlighting */
+.token-keyword {
+  color: var(--code-keyword);
+}
+
+.token-string {
+  color: var(--code-string);
+}
+
+.token-function {
+  color: var(--code-function);
+}
+
+.token-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.token-variable {
+  color: var(--code-variable);
+}
+
+.token-number {
+  color: var(--code-number);
+}
+
+.token-jsx-tag {
+  color: var(--code-jsx-tag);
+}
+
+.token-operator {
+  color: var(--code-operator);
+}
+
+.token-property {
+  color: var(--code-property);
+}
+
+/* Card styling */
+.card-30x {
+  background-color: var(--30x-background-secondary);
+  border: 1px solid var(--30x-border);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.card-30x:hover {
+  border-color: var(--30x-border-hover);
+  background-color: var(--30x-background-tertiary);
+}
+
+/* Panel styling */
+.panel-30x {
+  background-color: var(--30x-background-secondary);
+  border: 1px solid var(--30x-border);
+}
+
+/* Input styling */
+.input-30x {
+  background-color: var(--30x-background-secondary);
+  border: 1px solid var(--30x-border);
+  color: var(--30x-text-primary);
+  transition: all 0.15s ease;
+}
+
+.input-30x::placeholder {
+  color: var(--30x-text-placeholder);
+}
+
+.input-30x:focus {
+  border-color: var(--30x-accent);
+  box-shadow: 0 0 0 2px rgba(233, 255, 123, 0.15);
+  outline: none;
+}
+
+/* Scrollbar styling */
+.scrollbar-30x::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-30x::-webkit-scrollbar-track {
+  background: var(--30x-background);
+}
+
+.scrollbar-30x::-webkit-scrollbar-thumb {
+  background: var(--30x-border);
+  border-radius: 4px;
+}
+
+.scrollbar-30x::-webkit-scrollbar-thumb:hover {
+  background: var(--30x-border-hover);
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* Stagger delay utilities */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+
+/* Message bubble styles */
+.message-user {
+  background-color: var(--30x-accent-subtle);
+  border: 1px solid rgba(233, 255, 123, 0.2);
+}
+
+.message-ai {
+  background-color: var(--30x-background-tertiary);
+  border: 1px solid var(--30x-border);
+}
+
+/* Tab active state */
+.tab-30x-active {
+  background-color: var(--30x-background-tertiary);
+  color: var(--30x-text-primary);
+}
+
+/* Glass effect */
+.glass-30x {
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
