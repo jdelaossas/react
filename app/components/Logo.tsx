@@ -17,13 +17,10 @@ export function Logo({ size = "md", className }: LogoProps) {
   return (
     <div className={cx("flex items-center gap-2", className)}>
       <div
-        className={cx(
-          "font-bold tracking-tight",
-          sizes[size],
-          "text-30x-primary"
-        )}
+        className={cx("font-bold tracking-tight", sizes[size])}
+        style={{ color: '#fafafa' }}
       >
-        <span className="text-30x-accent">30</span>
+        <span style={{ color: '#E9FF7B' }}>30</span>
         <span>X</span>
       </div>
     </div>

@@ -14,7 +14,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className="dark-mode">
-      <body className="min-h-screen bg-30x-background antialiased">
+      <body
+        className="bg-30x-background min-h-screen antialiased"
+        style={{ backgroundColor: '#0a0a0a', color: '#fafafa' }}
+      >
         {children}
       </body>
     </html>

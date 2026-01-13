@@ -26,6 +26,7 @@ export function ChatInput({
   className,
 }: ChatInputProps) {
   const [internalValue, setInternalValue] = useState("");
+  const [isFocused, setIsFocused] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const value = controlledValue !== undefined ? controlledValue : internalValue;
@@ -67,37 +68,47 @@ export function ChatInput({
   return (
     <div
       className={cx(
-        "relative flex w-full items-end gap-3 rounded-xl border border-30x bg-30x-secondary transition-all duration-200",
-        "focus-within:border-30x-accent focus-within:shadow-[0_0_0_2px_rgba(233,255,123,0.15)]",
+        "relative flex w-full items-end gap-3 rounded-xl transition-all duration-200",
         isLarge ? "p-4" : "p-3",
-        disabled && "opacity-50 cursor-not-allowed",
+        disabled && "cursor-not-allowed opacity-50",
         className
       )}
+      style={{
+        backgroundColor: '#141414',
+        border: isFocused ? '1px solid #E9FF7B' : '1px solid #262626',
+        boxShadow: isFocused ? '0 0 0 2px rgba(233,255,123,0.15)' : 'none',
+      }}
     >
       <textarea
         ref={textareaRef}
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
         placeholder={placeholder}
         disabled={disabled}
         rows={1}
         className={cx(
-          "flex-1 resize-none bg-transparent text-30x-primary outline-none placeholder:text-30x-muted",
-          isLarge ? "text-lg min-h-[28px]" : "text-md min-h-[24px]",
-          "scrollbar-30x"
+          "flex-1 resize-none bg-transparent outline-none",
+          isLarge ? "min-h-[28px] text-lg" : "min-h-[24px] text-base"
         )}
+        style={{
+          color: '#fafafa',
+        }}
       />
       <button
         onClick={handleSubmit}
         disabled={!value.trim() || disabled}
         className={cx(
           "flex shrink-0 items-center justify-center rounded-lg transition-all duration-200",
-          isLarge ? "size-10" : "size-9",
-          value.trim() && !disabled
-            ? "bg-30x-accent text-[#0a0a0a] hover:bg-[#F2FF9E]"
-            : "bg-30x-tertiary text-30x-muted cursor-not-allowed"
+          isLarge ? "size-10" : "size-9"
         )}
+        style={{
+          backgroundColor: value.trim() && !disabled ? '#E9FF7B' : '#1a1a1a',
+          color: value.trim() && !disabled ? '#0a0a0a' : '#666666',
+          cursor: !value.trim() || disabled ? 'not-allowed' : 'pointer',
+        }}
       >
         <ArrowUp className="size-5" />
       </button>
